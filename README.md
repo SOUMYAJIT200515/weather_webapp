@@ -1,106 +1,325 @@
-# Weather_app_by_python
-Weather, Health & Mood Station 🌦️🏥🎧
-A comprehensive, interactive Desktop GUI application built with Python. This tool goes beyond basic weather reporting by integrating Health Safety (AQI), Smart Outfit Suggestions, and a Weather-Based Music Matcher that connects directly to Spotify.
+🌦️ Weather Web App
 
-## 🌟 Features
-Real-Time Weather Data: Fetches current temperature, humidity, wind speed, pressure, and visibility using the OpenWeatherMap API.
+A modern, responsive weather application that provides real-time weather information, forecasts, air quality data, location-based weather, and interactive weather maps.
 
-## Smart Advice Engine:
+🔗 Live Demo: https://weather-webapp-anqp.vercel.app/
+🔗 GitHub: https://github.com/SOUMYAJIT200515/weather_webapp
 
-👕 Outfit Planner: Suggests clothing based on temperature, rain probability, and UV index.
+---
 
-🏥 Health Monitor: Analyzes Air Quality Index (AQI) and PM2.5 levels to provide health warnings (e.g., "Wear a mask").
+✨ Features
 
-🎧 Music Mood Matcher: Automatically detects the "vibe" of the weather (e.g., "Rainy Night", "Sunny Pop") and generates a clickable link to a relevant Spotify search.
+🌤️ Real-Time Weather
 
-Interactive Analytics:
+- Current temperature
+- Feels-like temperature
+- Weather condition
+- Humidity
+- Wind speed
+- Atmospheric pressure
+- Visibility
+- Cloud coverage
 
-Embedded Matplotlib graph to visualize temperature trends.
+📅 Weather Forecast
 
-Forecast: View trends for the Next 24 Hours (interpolated) and Next 5 Days.
+- Hourly weather information
+- 5-day forecast
+- Temperature trends
+- Weather condition predictions
+- Sunrise and sunset information
 
-Note: "Previous 24 Hours" and "Last Month" views use simulated data for demonstration.
+📍 Location Support
 
-Detailed Metrics: Includes Sunrise/Sunset times, Cloud Cover %, and estimated UV Index.
+- Search weather by city
+- Automatic location detection
+- Latitude/longitude based weather lookup
 
-Geolocation: precise weather fetching via City Name search or Auto-Geolocation (IP-based).
+🌫️ Air Quality
 
-## 🛠️ Prerequisites
-To run this application, you need Python 3.x installed on your system. You also need to install a few external libraries.
+- Air Quality Index (AQI)
+- PM2.5 information
+- Health-related air quality insights
+- Air pollution data
 
-1. Install Dependencies
-Open your terminal or command prompt and run:
+🗺️ Interactive Weather Map
 
-Bash
+- Interactive map interface
+- Weather map layers
+- OpenWeatherMap tile integration
+- Server-side API key protection
 
-pip install requests matplotlib numpy
-(Note: tkinter, datetime, random, and webbrowser are included in the standard Python library.)
+👕 Smart Weather Advice
 
-2. Get an API Key
-This app uses the OpenWeatherMap API.
+Weather-based suggestions including:
 
-Go to OpenWeatherMap.org.
+- Clothing recommendations
+- Rain-related advice
+- Health and safety information
+- UV-related suggestions
 
-Sign up for a free account.
+🎧 Weather Mood
 
-Navigate to "My API Keys" and copy your key.
+Weather conditions are used to determine a suitable mood/vibe and provide music recommendations.
 
-Open the Python script (weather_app.py) and locate line 11:
+---
 
-Python
+🛠️ Tech Stack
 
-API_KEY = "your_openweathermap_api_key_here"
-Replace the placeholder text with your actual key.
+Frontend
 
-## 🚀 How to Run
-Navigate to the directory containing the script.
+- React
+- TypeScript
+- Vite
+- HTML5
+- CSS3
+- JavaScript/TypeScript
 
-Run the file:
+Backend
 
-Bash
+- Node.js
+- Express.js
+- REST API
 
-python weather_app.py
-The GUI window will appear. Enter a city name (e.g., "London", "Mumbai") and press Enter or click Search.
+APIs
 
-## 📸 Screenshots
+- OpenWeatherMap API
+- IPinfo API
+- Spotify/Web music links
 
-![Weather App Interface](app_preview.png)
+Deployment
 
-## 📂 Project Structure
-GUI Framework: Built using tkinter and ttk for a native, responsive desktop feel.
+- Vercel
 
-Data Visualization: Uses matplotlib.backends.backend_tkagg to embed live charts directly into the Tkinter window.
+---
 
-Data Processing: * numpy: Used for interpolating data points to create smooth hourly curves for the "Next 24 Hours" graph.
+🏗️ Architecture
 
-requests: Handles asynchronous API calls to OpenWeatherMap.
+                    ┌─────────────────────┐
+                    │      User / Browser │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │   React + Vite UI   │
+                    └──────────┬──────────┘
+                               │
+                         REST API Calls
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │   Backend API Layer │
+                    │     /api/weather    │
+                    │    /api/location    │
+                    │     /api/tiles      │
+                    └──────────┬──────────┘
+                               │
+                 ┌─────────────┼─────────────┐
+                 ▼             ▼             ▼
+          OpenWeatherMap     IPinfo       Map Tiles
 
-Logic:
+The application keeps the OpenWeatherMap API key on the server side instead of exposing it directly in the frontend.
 
-calculate_music_mood(): Maps weather condition codes (IDs) to music genres.
+---
 
-calculate_aqi(): Converts raw PM2.5 data into a standard AQI scale.
+📂 Project Structure
 
-estimate_uv(): Algorithmically estimates UV exposure based on time of day and cloud coverage.
+weather_webapp/
+│
+├── api/
+│   ├── weather.ts
+│   ├── location.ts
+│   └── tiles/
+│       └── [layer]/
+│           └── [z]/
+│               └── [x]/
+│                   └── [y].ts
+│
+├── src/
+│   ├── components/
+│   ├── services/
+│   ├── App.tsx
+│   └── ...
+│
+├── public/
+│
+├── .env.example
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
 
-## ⚠️ Troubleshooting
-Graph not showing? Ensure numpy and matplotlib are installed correctly.
+---
 
-"Location not found" error? Check your internet connection or ensure the spelling of the city is correct.
+🔑 Environment Variables
 
-401 Unauthorized Error? This means your API key is invalid or hasn't activated yet (it can take 10-20 minutes after generation).
+Create a ".env" file for local development.
 
-## 🔮 Future Improvements
-[ ] Add 7-day forecast scrollable cards.
+OPENWEATHERMAP_API_KEY=your_openweathermap_api_key
 
-[ ] Save user default city preferences locally.
+Vercel
 
-[ ] Integrate Spotify Web API for in-app playback control (currently opens web player).
+For production deployment, add the following variable in:
 
-[ ] Dark Mode toggle.
+Vercel → Project → Settings → Environment Variables
 
-## 🤝 Contributing
-Contributions, issues, and feature requests are welcome!
+OPENWEATHERMAP_API_KEY
 
-## 📜 License
+⚠️ Never commit your real API key to GitHub.
+
+Use ".env.example" for documenting required variables:
+
+OPENWEATHERMAP_API_KEY=
+
+---
+
+🚀 Getting Started
+
+1. Clone the repository
+
+git clone https://github.com/SOUMYAJIT200515/weather_webapp.git
+
+cd weather_webapp
+
+2. Install dependencies
+
+npm install
+
+3. Configure environment variables
+
+Create:
+
+.env
+
+and add:
+
+OPENWEATHERMAP_API_KEY=your_api_key
+
+4. Start development server
+
+npm run dev
+
+The application will be available at:
+
+http://localhost:5173
+
+5. Build for production
+
+npm run build
+
+---
+
+🌐 API Endpoints
+
+Weather
+
+GET /api/weather?city=London
+
+or:
+
+GET /api/weather?lat=51.5072&lon=-0.1276
+
+Returns:
+
+{
+  "curr": {},
+  "fore": {},
+  "aqiData": {}
+}
+
+Location
+
+GET /api/location
+
+Returns IP-based location information.
+
+Weather Map Tiles
+
+GET /api/tiles/{layer}/{z}/{x}/{y}
+
+The backend acts as a proxy so that the OpenWeatherMap API key is not exposed to the browser.
+
+---
+
+📊 Data Sources
+
+Weather data is provided by:
+
+OpenWeatherMap API
+
+Location information is provided by:
+
+IPinfo
+
+Music recommendations use external music/Spotify links where applicable.
+
+---
+
+🔐 Security
+
+The application follows basic API security practices:
+
+- API keys are stored as environment variables.
+- Secrets are not included in frontend source code.
+- OpenWeatherMap requests are handled through backend/serverless API routes.
+- User input is encoded before being sent to external APIs.
+- Production secrets should be configured through Vercel environment variables.
+
+---
+
+📱 Responsive Design
+
+The application is designed to work across:
+
+- 💻 Desktop
+- 💻 Laptop
+- 📱 Mobile
+- 📱 Tablet
+
+---
+
+🔮 Future Improvements
+
+- [ ] 7-day weather forecast
+- [ ] Weather history
+- [ ] Saved locations
+- [ ] User accounts
+- [ ] Personalized weather preferences
+- [ ] Push notifications
+- [ ] Advanced weather radar
+- [ ] More detailed weather analytics
+- [ ] PWA support
+- [ ] Improved accessibility
+
+---
+
+🤝 Contributing
+
+Contributions, bug reports, feature requests, and suggestions are welcome.
+
+Contribution workflow
+
+git fork
+git clone
+git checkout -b feature/your-feature
+
+Make your changes, test them, and create a pull request.
+
+---
+
+📄 License
+
 This project is open-source and available under the MIT License.
+
+---
+
+👨‍💻 Author
+
+Soumyajit Saha
+
+B.Tech Information Technology student focused on Java backend development, Data Structures & Algorithms, databases, cybersecurity, and blockchain/Web3.
+
+Connect
+
+- GitHub: https://github.com/SOUMYAJIT200515
+- LinkedIn: https://www.linkedin.com/in/soumyajit-saha-958639338/
+- LeetCode: https://leetcode.com/u/soumyajit_saha
