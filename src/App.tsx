@@ -520,7 +520,7 @@ export default function App() {
 
   return (
     <div className={`min-h-screen ${theme.bg} ${theme.text} font-sans pb-20 transition-colors duration-700 ease-in-out relative overflow-hidden`}>
-      <WeatherBackground weatherId={data?.curr.weather[0].id} isDay={isDayTheme} />
+      <WeatherBackground weatherId={data?.curr.weather[0].id} />
       
       <div className="relative z-10">
         {/* Top Header Section */}

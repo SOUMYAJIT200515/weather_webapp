@@ -1,12 +1,10 @@
-import React from 'react';
 import { motion } from 'motion/react';
 
 type WeatherBackgroundProps = {
   weatherId: number | undefined;
-  isDay: boolean;
 };
 
-export default function WeatherBackground({ weatherId, isDay }: WeatherBackgroundProps) {
+export default function WeatherBackground({ weatherId }: WeatherBackgroundProps) {
   if (!weatherId) return null;
 
   // Rain: 200-599
