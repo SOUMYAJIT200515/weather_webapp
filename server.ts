@@ -35,7 +35,7 @@ async function startServer() {
       const curr = await currResp.json();
       
       if (curr.cod != 200) {
-        return res.status(404).json({ error: "Location not found" });
+        return res.status(curr.cod === 401 ? 500 : 404).json({ error: curr.message || "Location not found" });
       }
       
       const foreResp = await fetch(foreUrl);

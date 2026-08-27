@@ -129,6 +129,58 @@ const getAlerts = (data: WeatherData | null) => {
   return alerts;
 };
 
+// City Dashboard Skeleton Component
+function CityDashboardSkeleton({ isSplitView, theme }: { isSplitView: boolean, theme: any }) {
+  return (
+    <div className="space-y-6 animate-pulse w-full">
+      {/* Main Info */}
+      <div className="text-center py-4 flex flex-col items-center relative">
+        <div className={`absolute top-0 right-0 p-5 rounded-full ${theme.graphBg} opacity-50`}></div>
+        <div className="w-28 h-28 rounded-full bg-black/10 dark:bg-white/10 mb-2 -mt-4"></div>
+        <div className="h-14 w-32 bg-black/10 dark:bg-white/10 rounded mb-2"></div>
+        <div className="h-6 w-24 bg-black/10 dark:bg-white/10 rounded mb-2"></div>
+        <div className="h-7 w-48 bg-black/10 dark:bg-white/10 rounded"></div>
+      </div>
+
+      {/* Smart Advice Skeleton */}
+      <div className={`p-4 rounded-lg border ${theme.graphBg} bg-opacity-50`}>
+        <div className="h-4 w-3/4 bg-black/10 dark:bg-white/10 rounded mb-2"></div>
+        <div className="h-4 w-1/2 bg-black/10 dark:bg-white/10 rounded"></div>
+      </div>
+
+      {/* Spotify Matcher Skeleton */}
+      <div className="bg-[#1DB954]/50 p-4 rounded-lg flex flex-col xl:flex-row items-center justify-between gap-3 shadow-lg">
+        <div className="w-full xl:w-auto flex flex-col gap-2">
+          <div className="h-3 w-24 bg-white/30 rounded"></div>
+          <div className="h-6 w-32 bg-white/30 rounded"></div>
+        </div>
+        <div className="w-24 h-9 bg-white/30 rounded-full"></div>
+      </div>
+
+      {/* Details Grid Skeleton */}
+      <div className={`grid gap-3 ${isSplitView ? 'grid-cols-2' : 'grid-cols-2 md:grid-cols-4'}`}>
+        {Array.from({ length: isSplitView ? 4 : 8 }).map((_, i) => (
+          <div key={i} className={`${theme.graphBg} p-4 rounded-lg text-center flex flex-col items-center justify-center border border-white/10 dark:border-white/5 h-24`}>
+             <div className="h-3 w-16 bg-black/10 dark:bg-white/10 rounded mb-2"></div>
+             <div className="h-6 w-20 bg-black/10 dark:bg-white/10 rounded"></div>
+          </div>
+        ))}
+      </div>
+      
+      {/* Graph Tabs Skeleton */}
+      <div className="flex gap-2">
+         <div className="h-8 w-24 bg-black/10 dark:bg-white/10 rounded-full"></div>
+         <div className="h-8 w-24 bg-black/10 dark:bg-white/10 rounded-full"></div>
+      </div>
+      
+      {/* Graph Area Skeleton */}
+      <div className={`h-[250px] ${theme.graphBg} rounded-xl p-4`}>
+         <div className="h-full w-full bg-black/10 dark:bg-white/10 rounded animate-pulse"></div>
+      </div>
+    </div>
+  );
+}
+
 // City Dashboard Component
 function CityDashboard({ 
   data, 
@@ -372,10 +424,21 @@ export default function App() {
       const qs = new URLSearchParams(params).toString();
       const res = await fetch(`/api/weather?${qs}`);
       if (!res.ok) {
-        const errorData = await res.json();
-        throw new Error(errorData.error || 'Failed to fetch');
+        let errorData;
+        try {
+          errorData = await res.json();
+        } catch (e) {
+          throw new Error('Backend server is unavailable or returned an invalid response.');
+        }
+        throw new Error(errorData?.error || 'Failed to fetch');
       }
-      const json = await res.json();
+      
+      let json;
+      try {
+        json = await res.json();
+      } catch (e) {
+        throw new Error('Invalid JSON response from server.');
+      }
       
       if (asCompare) {
         setCompareData(json);
@@ -399,7 +462,14 @@ export default function App() {
   const useMyLocation = () => {
     setLoading(true);
     fetch('/api/location')
-      .then(res => res.json())
+      .then(async (res) => {
+        if (!res.ok) throw new Error('Location fetch failed');
+        try {
+          return await res.json();
+        } catch (e) {
+          throw new Error('Invalid JSON from location API');
+        }
+      })
       .then(json => {
         const [lat, lon] = json.loc.split(',');
         fetchWeather({ lat, lon });
@@ -553,7 +623,20 @@ export default function App() {
         )}
 
         {/* Dashboards Area */}
-        {data && (
+        {loading ? (
+          <div className={`max-w-7xl mx-auto px-6 pb-12 grid gap-8 ${isCompareMode ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 max-w-5xl'}`}>
+            <div className={`relative ${isCompareMode ? 'bg-white/5 dark:bg-black/10 rounded-2xl p-4 md:p-6 border border-white/10 dark:border-white/5' : ''}`}>
+              {isCompareMode && <h3 className={`${theme.headerAcc} font-bold text-xs tracking-wider mb-4 uppercase`}>Primary Location</h3>}
+              <CityDashboardSkeleton isSplitView={isCompareMode} theme={theme} />
+            </div>
+            {isCompareMode && (
+              <div className="relative bg-white/5 dark:bg-black/10 rounded-2xl p-4 md:p-6 border border-white/10 dark:border-white/5">
+                <h3 className={`${theme.headerAcc} font-bold text-xs tracking-wider mb-4 uppercase`}>Comparison Location</h3>
+                <CityDashboardSkeleton isSplitView={true} theme={theme} />
+              </div>
+            )}
+          </div>
+        ) : data && (
           <div className={`max-w-7xl mx-auto px-6 pb-12 grid gap-8 ${isCompareMode ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 max-w-5xl'}`}>
             
             {/* Primary City */}
